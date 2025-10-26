@@ -1,8 +1,8 @@
 import { Readability } from '@mozilla/readability';
 import { JSDOM } from 'jsdom';
-import epub from 'epub-gen-memory';
 import filenamify from 'filenamify';
 import type { WebToEpubOptions, WebToEpubResult } from './types.js';
+import { generateEpub } from './epub-generator.js';
 
 export async function webToEpub(
   options: WebToEpubOptions,
@@ -27,9 +27,11 @@ export async function webToEpub(
   const title = article.title ?? 'untitled';
   const author = article.byline ?? 'unknown';
 
-  const buffer = await epub.default({ title, author }, [
-    { content: article.content },
-  ]);
+  const buffer = await generateEpub({
+    title,
+    author,
+    content: article.content,
+  });
 
   const sanitizedTitle = filenamify(title, { replacement: '-' });
   const filename = output || `${sanitizedTitle}.epub`;
