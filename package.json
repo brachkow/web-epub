@@ -1,21 +1,35 @@
 {
   "name": "web-epub",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.ts",
-  "scripts": {
-    "start": "tsx index.ts"
+  "description": "Convert web articles to EPUB format",
+  "main": "dist/index.js",
+  "type": "module",
+  "bin": {
+    "web-epub": "./dist/index.js"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
+  "scripts": {
+    "start": "tsx src/index.ts",
+    "build": "tsc",
+    "use": "pnpm build && pnpm link --global"
+  },
+  "keywords": [
+    "epub",
+    "converter",
+    "web",
+    "article",
+    "cli"
+  ],
   "packageManager": "pnpm@10.7.1",
   "devDependencies": {
+    "@types/jsdom": "^27.0.0",
+    "@types/node": "^24.9.1",
     "tsx": "^4.20.6"
   },
   "dependencies": {
     "@mozilla/readability": "^0.6.0",
     "epub-gen-memory": "^1.1.2",
-    "jsdom": "^27.0.1"
+    "filenamify": "^7.0.0",
+    "jsdom": "^27.0.1",
+    "typescript": "^5.9.3"
   }
 }
