@@ -1,3 +1,5 @@
+import { Buffer } from 'node:buffer';
+
 export interface WebToEpubOptions {
   url: string;
   output?: string;

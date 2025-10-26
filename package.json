@@ -10,7 +10,9 @@
   "scripts": {
     "start": "tsx src/index.ts",
     "build": "tsc",
-    "use": "pnpm build && pnpm link --global"
+    "use": "pnpm build && pnpm link --global",
+    "test:lint": "eslint src/**/*.ts",
+    "write:lint": "eslint src/**/*.ts --fix"
   },
   "keywords": [
     "epub",
@@ -25,6 +27,9 @@
     "@types/jsdom": "^27.0.0",
     "@types/mime-types": "^3.0.1",
     "@types/node": "^24.9.1",
+    "eslint": "^9.38.0",
+    "eslint-config-fans": "^1.4.0",
+    "prettier": "^3.6.2",
     "tsx": "^4.20.6"
   },
   "dependencies": {

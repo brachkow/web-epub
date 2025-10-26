@@ -1,5 +1,4 @@
-import { createWriteStream } from 'node:fs';
-import { pipeline } from 'node:stream/promises';
+import { Buffer } from 'node:buffer';
 import archiver from 'archiver';
 import { JSDOM } from 'jsdom';
 import mime from 'mime-types';

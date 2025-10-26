@@ -1,6 +1,6 @@
-import fs from 'fs';
-import path from 'path';
-import { parseArgs } from 'util';
+import fs from 'node:fs';
+import path from 'node:path';
+import { parseArgs } from 'node:util';
 import { webToEpub } from './web-to-epub.js';
 
 function showHelp() {
